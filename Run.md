@@ -9,7 +9,7 @@ mkdir -p controls
 
 Either copy or symlink your desired fastq files into the respective directories for your case and control samples (note that you can rename files in your symlinks, in case you need to change file names to have a consistent mask). 
 
-Cases are your tumour/cancer samples to look for cryptic variants in, and the controls are the samples you are testing against. Ideally, controls will be benign tissue of the same type as the tumour primary -- however, as in blood-based cancers where normal of the same tissue type is difficult to acquire, remission samples, or tumours from other samples (ideally the same cancer type) can be used. More controls means more power, so aim for at least 5 but ideally more controls. 
+Cases are your cancer samples in which you want to identify cryptic variants, and the controls are the samples you are testing against. Ideally, controls will be benign tissue of the same type as the tumour primary--however, as in blood-based cancers where normal of the same tissue type is difficult to acquire, remission samples, or tumours from other samples (ideally the same cancer type) can be used. More controls means more power, so aim for at least 5 but ideally more controls (20 is a good number). 
 
 Make sure your fastq files match the pattern found in your `params.txt` file: 
 
@@ -32,16 +32,16 @@ Now make a shell script like the following:
 cases=`ls cases/*fastq.gz`
 controls=`ls controls/*fastq.gz`
 
-bpipe run @<MINTIE_PATH>/params.txt <MINTIE_PATH>/MINTIE.groovy $cases $controls
+@<MINTIE_PATH>/tools/bin/bpipe run @<MINTIE_PATH>/params.txt <MINTIE_PATH>/MINTIE.groovy $cases $controls
 ```
 
-Cases are run on a 1 vs. all controls basis. Several cases can be specified and they will be run in parallel. Be careful when running >5 simultaneous cases as bpipe might start throwing errors about too many open files. 
+Cases are run on a 1 vs. all specified controls basis. Several cases can be specified and they will be run in parallel. Be careful when running >5 simultaneous cases as bpipe might start throwing errors about too many open files. 
 
 
 Users might like to separate the pipeline into two parts: detection and visualisation. As the visualisation part is more time-consuming and aligns all the controls to the supertranscipt, you may want to analyse the results for significant contigs, then visualise only the samples you care about. Reducing the number of controls that you run the visualisation with is also a really good idea.
 
 ```
-bpipe run -u make_super_supertranscript @<MINTIE_PATH>/params.txt <MINTIE_PATH>/MINTIE.groovy $cases $controls
+@<MINTIE_PATH>/tools/bin/bpipe run -u make_super_supertranscript @<MINTIE_PATH>/params.txt <MINTIE_PATH>/MINTIE.groovy $cases $controls
 ```
 
-Running the above in place of the run step will run everything for cases up to collating and visualising the results. Once you've done this, you can run without the `-u make_super_supertranscript` to finish up the pipeline.
+Running the above in place of the run step will run everything for cases up to collating and visualising the results. Once you've done this, you can run without the `-u make_super_supertranscript` (and fewer controls) to finish up the pipeline.
