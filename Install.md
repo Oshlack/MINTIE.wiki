@@ -1,6 +1,6 @@
 ***
 
-**Mac users:** please note that running MINTIE on Mac OS X is not currently supported. This is due to the incompatibility of SOAPdenovo-trans with OS X. Future releases will allow support for other assemblers and thus Mac compatibility will be supported in the future.
+**Mac users:** please note that SOAPdenovo-trans (MINTIE's default assember) is not compatible with OS X. Please see the 'using other assemblers' section to use rnaSPAdes or Trinity instead, or input a custom assembly. Additionally, the installation script has not been tested on OS X, but an automated installation script for OS X is planned in the future.
 
 ***
 
@@ -83,4 +83,26 @@ If not running the reference script, you will have to build a gmap reference of 
 
 ```
 tools/bin/gmap_build -s chrom -k 15 -d gmap_genome -D ref ref/Homo_sapiens.GRCh38.dna_sm.primary_assembly.fa
+```
+
+### Using other assemblers ###
+
+MINTIE can also be run using other assemblers such as rnaSPAdes and Trinity. If you would like to install rnaSPAdes automatically, change the commands line in `install_linux64.sh` to:
+
+```
+commands="bpipe fastuniq dedupe trimmomatic fasta_formatter samtools bedtools rnaspades salmon hisat gmap"
+```
+
+If you would like to run Trinity, change the line to:
+
+```
+commands="bpipe fastuniq dedupe trimmomatic fasta_formatter samtools bedtools jellyfish bowtie2 Trinity salmon hisat gmap"
+```
+
+Now execute the `install_linux64.sh` file.
+
+Alternatively, you may wish to run with a pre-constructured assembly, using any other assembler of choice that produces a fasta file. To do this, set the `assemblyFasta` parameter in the `params.txt` file to the desired assembly. You can also invoke this when running MINTIE:
+
+```
+@<MINTIE_PATH>/tools/bin/bpipe run @<MINTIE_PATH>/params.txt -p assemblyFasta=<assembly_path> <MINTIE_PATH>/MINTIE.groovy $cases $controls
 ```
