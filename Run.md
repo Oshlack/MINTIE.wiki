@@ -1,4 +1,14 @@
-## Running MINTIE ##
+## Testing MINTIE
+
+Example data is also included to quickly test whether the pipeline is functioning correctly. This data contains one case and one control sample, where each case has 4 cryptic variants per simulation category (simulations will be detailed on the wiki in the near future). Run this from the MINTIE directory:
+
+```
+test/run_test.sh
+```
+
+MINTIE should run through all stages to completion, which should take <5 minutes for these data. The outputs will be under `allvars-case` and `allvars-case_collated`.
+
+## Running MINTIE on real data ##
 
 Make the following directories in the directory under which you will run MINTIE:
 
@@ -45,14 +55,4 @@ Users might like to separate the pipeline into two parts: detection and visualis
 ```
 
 Running the above in place of the run step will run everything for cases up to collating and visualising the results. Once you've done this, you can run without the `-u make_super_supertranscript` (and fewer controls) to finish up the pipeline.
-
-## Testing MINTIE
-
-Example data is also included to quickly test whether the pipeline is functioning correctly. This data contains one case and one control sample, where each case has 4 cryptic variants per simulation category (simulations will be detailed on the wiki in the near future). Run this from the MINTIE directory:
-
-```
-test/run_test.sh
-```
-
-MINTIE should run through all stages to completion, which should take <5 minutes for these data. The outputs will be under `allvars-case` and `allvars-case_collated`.
 
