@@ -60,4 +60,14 @@ Contigs containing cryptic variants can be visualised using IGV. MINTIE creates 
 
 `<sample1>_<sample2>...<sampleN>_collated/supersupertranscript.fasta`
 
-Under the `alignment` sub-folder, you will find `<sample>_hisatAligned.bam` (reads aligned to the variant STs) `<sample>_novel_contigs_st_aligned.bam` (contigs aligned to the variant STs) files. Load these into IGV. You will also need to load in the block and gene reference tracks per sample found under `<sample>/<sample>_blocks_supertranscript.bed` and `<sample>/<sample>_genes_supertranscript.bed` respectively. Blocks mark merged exonic regions (number may not necessarily be the reference exon number) and genes will mark where the gene would sit on the ST reference. 
+Under the `alignment` sub-folder, you will find these files (load them into IGV):
+
+* `<sample>_hisatAligned.bam`: reads aligned to the variant STs
+* `<sample>_novel_contigs_st_aligned.bam`: contigs aligned to the variant STs
+
+Back in your sample folder, you will also need to load these files:
+
+* `<sample>/<sample>_blocks_supertranscript.bed`: mark merged exonic regions (number may not necessarily be the reference exon number)
+* `<sample>/<sample>_genes_supertranscript.bed`: mark where the gene would sit on the ST reference.
+
+You can use the `expected_ST_alignment` and `real_ST_alignment` fields in your results files to check each ST of interest. 
