@@ -19,18 +19,6 @@ chmod u+x install_linux64.sh
 
 Some software may need to be installed manually if the automated installer fails.
 
-The following R dependencies must be installed manually.
-
-```
-if (!requireNamespace("BiocManager", quietly = TRUE))
-    install.packages("BiocManager")
-BiocManager::install("edgeR")
-
-install.packages("data.table")
-install.packages("dplyr")
-install.packages("seqinr")
-```
-
 If the installation has succeeded, the generated `tools.groovy` file will look similar to this:
 
 ```
