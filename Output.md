@@ -41,19 +41,6 @@ Where the sample names indicate the case samples. This step keeps only variants 
 * junctions: junctions considered for above counts (coordinates based ont he SuperTranscript reference)
 * score: how likely the variant is to be real and interesting from 0 to 1. Takes into account expression and variant type.
 
-## Scoring
-
-Scoring is a bit experimental currently. Variant type contributes 40% of the score and is weighted as follows:
-
-* 1: fusions, insertions, deletions
-* 0.7: unknown TSVs
-* 0.5: novel exons, novel exon junctions
-* 0.25: retained introns
-* 0.2: partial novel junctions, extended exons
-* 0.1: unknown splice junctions
-
-Expression score comprises 60% of the total score and is based on p value, logFC, reads in the control and case samples. The p value and logFC scores are based on the fraction of the logged sample value divided by the top pvalue/logFC observed across all variants. The case read score is simply the total case reads over the max case reads observed across other variants, and the control score is the inverse of that same measure in the control reads. Check the function `add_score` in `annotate/post_process.py` for exact details.
-
 ## Visualisation
 
 Contigs containing cryptic variants can be visualised using IGV. MINTIE creates a variant [SuperTranscript](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-017-1284-1) (ST) for each novel contig, inserting any new variants into the reference ST. To load these, load the following as a reference genome in IGV:
