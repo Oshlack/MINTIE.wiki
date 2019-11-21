@@ -58,7 +58,8 @@ trans_fasta="<basedir>/MINTIE/ref/Homo_sapiens.GRCh38.cdna.all.fa"
 tx_annotation="<basedir>/MINTIE/ref/chess2.2.gtf"
 ann_info="<basedir>/MINTIE/ref/chess2.2.info"
 gmap_refdir="<basedir>/MINTIE/ref"
-gmap_genome="gmap_genome"<basedir>/
+gmap_genome="gmap_genome"
+tx2gene="<basedir>/MINTIE/ref/tx2gene.txt"
 ```
 
 Make sure all paths are correct in this file. Aside from downloaded references, MINTIE needs to set up a specific exon reference, so go ahead and run this script in the MINTIE directory (this script is run automatically when running `./setup_references_hg38.sh`:
@@ -67,11 +68,19 @@ Make sure all paths are correct in this file. Aside from downloaded references, 
 python util/make_exon_reference.py ref/chess2.2.gtf
 ```
 
+A transcript-to-gene reference will also be required to estimate variant allele frequencies (VAFs) of the novel variant contigs. This is also calculated automatically with the `./setup_references_hg38.sh`, but can be run manually as follows:
+
+```
+python util/make_tx2gene_lookup.py ref/chess2.2.gtf > ref/tx2gene.txt
+```
+
 If not running the reference script, you will have to build a gmap reference of the genome fasta like so:
 
 ```
 tools/bin/gmap_build -s chrom -k 15 -d gmap_genome -D ref ref/Homo_sapiens.GRCh38.dna_sm.primary_assembly.fa
 ```
+
+**NOTE: if you want to change the GTF reference, in addition to regenerating the info and tx2gene files, you will have to delete the reference caches (they are in the base directory from which you run the pipeline from, and are in the form `<name>.pickle`).**
 
 ### Using other assemblers ###
 
