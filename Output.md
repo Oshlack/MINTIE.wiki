@@ -1,47 +1,57 @@
 # Interpreting MINTIE's output
 
-MINTIE's output will be further refined in future releases. Currently, the files of interest up to the `make_super_supertranscript` step will be:
+When running the main MINTIE pipeline to completion, the final results for a given sample will be under:
+
+`<sample>/<sample>_results.tsv`
+
+The following files will also be of interest for loading into [IGV](http://software.broadinstitute.org/software/igv/):
 
 * \<sample\>/novel_contigs.vcf
 * \<sample\>/novel_contigs.bam
-* \<sample\>/novel_contig_info.tsv
 
-These files contain the list of refined novel cryptic variants. The VCF and BAM files can be loaded into IGV using the same reference that MINTIE was run in. See the [VCF output](https://github.com/Oshlack/MINTIE/wiki/VCF-output) page for details of how we implement this format. The `tsv` file contains the following fields.
+See the [VCF output](https://github.com/Oshlack/MINTIE/wiki/VCF-output) page for details of how we implement this format. The `tsv` file contains the following fields.
 
-* contig_id: contig name from _de novo_ assembly
-* variant_id: an assigned variant ID (matches the VCF file)
-* partner_id: fusions and junctions will have two coordinates and thus two variants
-* pos1/pos2: respective positions of the variants
-* varsize: size of the variant on the genome
-* cpos: position on the contig where the variant occurs
-* contig_varsize: variant size on the contig
-* contig_len: length of the contig (sequence length)
-* contig_cigar: the contig's genome mapping CIGAR string (may have two strings in the case of hard-clips)
-* variant_type: MINTIE's classification of the variant type. See [VCF output](https://github.com/Oshlack/MINTIE/wiki/VCF-output)
-* overlapping_genes: any genes that the contig overlaps, if separated by colons, this indicates the gene(s) overlapped by each hard-clipped segment
-* large_varsize: whether the variant size passes the min_clip threshold (default 30)
-* is_contig_spliced: whether the contig is spliced in any way (contains gaps)
-* spliced_exon: whether this is an novel/extended exon variant with a matching junction
-* overlaps_exon: whether this variant overlaps any reference exon
-* overlaps_gene: whether this variant overlaps any reference gene
-* valid_motif: whether the variant has a valid splice motif
-* variant_of_interest: whether the variant is considered to be interesting based on its features (full details to come)
+The results text file shows a list of all variants of interest, and includes a VAF estimate and information from the equivalence class DE analysis.
 
-# Collated output
+Output fields are:
 
-When running the MINTIE pipeline to completion, the full results will be under:
+* chr[1-2], pos[1-2], strand[1-2]: position information for ends 1 and 2 for the given variant.
+* variant_type: MINTIE's estimated classification of the variant type. See [VCF output](https://github.com/Oshlack/MINTIE/wiki/VCF-output).
+* overlapping_genes: any genes that the contig overlaps, if separated by colons, this indicates the gene(s) overlapped by each hard-clipped segment.
+* sample: sample this variant belongs to.
+* variant_id: an assigned variant ID (matches the VCF file).
+* partner_id: fusions and junctions will have two coordinates and thus two variants.
+* VAF: a rough variant allele estimate. See [VAF](https://github.com/Oshlack/MINTIE/wiki/Output#VAF).
+* varsize: size of the variant on the genome.
+* contig_varsize: variant size on the contig.
+* cpos: position on the contig where the variant occurs.
+* large_varsize: whether the variant size passes the min_clip threshold (default 30).
+* is_contig_spliced: whether the contig is spliced in any way (contains gaps).
+* spliced_exon: whether this is an novel/extended exon variant with a matching junction.
+* overlaps_exon: whether this variant overlaps any reference exon.
+* overlaps_gene: whether this variant overlaps any reference gene.
+* valid_motif: whether the variant has a valid splice motif.
+* logFC: maximum log fold change of the EC(s) associated with this variant vs. controls.
+* Pvalue: minimum p value of the EC(s) associated with this variant vs. controls.
+* FDR: corrected p value.
+* TPM: length-corrected transcript-per-million estimate for the variant contig.
+* mean_WT_TPM: mean length-corrected transcript-per-million estimate all wild-type genes associated with this EC.
+* ec_names: unique names of all equivalence classes associated with this variant contig.
+* n_contigs_in_ec: number of _de novo_ assembled contigs in the given equivalence class. 
+* case_reads: total counts for all ECs associated with the contig in the case sample.
+* control_reads: total counts for all ECs associated with the contig in the control samples.
+* contig_id: contig name from _de novo_ assembly.
+* unique_contig_ID: for the visualisation output (see below), this will be the ID of the modified SuperTranscipt for this variant contig.
+* contig_len: length of the contig (sequence length).
+* contig_cigar: the contig's genome mapping CIGAR string (may have two strings in the case of hard-clips).
 
-`<sample1>_<sample2>...<sampleN>_collated/results/<sample*>_results.tsv`
+## VAF
 
-Where the sample names indicate the case samples. This step keeps only variants of interest, and also attaches DE information such as the PValue, FDR, ECs associated with the variant and read counts for cases and controls. In the case of multiple ECs matching one variant, we take the minimum PValue/FDR and maximum read counts. We also add a few extra fields:
-
-* expected_ST_alignment: the SuperTranscript reference to which we expect the contig to align to
-* real_ST_alignment: which SuperTranscript reference where the contig actually aligns
-* crossing_reads: (comma separated) number of reads crossing each junction on the expected SuperTranscript reference (this currently doesn't work with fusions)
-* junctions: junctions considered for above counts (coordinates based ont he SuperTranscript reference)
-* score: how likely the variant is to be real and interesting from 0 to 1. Takes into account expression and variant type.
+The variant allele frequency (VAF) measures the proportion of supporting reads for the variant, over the total reads. A true VAF calculation is difficult to obtain without aligning reads to the genome. We therefore calculate an approximate VAF using a second run of Salmon on the reference transcriptome + novel identified contigs. We obtain transcripts-per-million (TPM) estimates of the variant contig, as well as the mean TPM of all wild-type (WT) genes associated with all ECs associated with the given contig. TPMs are obtained from [tximport](https://doi.org/10.12688/f1000research.7563.2). The VAF calculation is then simply the contig TPM, divided by the contig TPM plus the mean WT TPM. Keep in mind that this is a rough estimate of the VAF, and will not be highly accurate.
 
 ## Visualisation
+
+**NOTE: this refers to running MINTIE using the experimental visualisation step. Please see [Visualisation](https://github.com/Oshlack/MINTIE/wiki/Run#Visualisation).**
 
 Contigs containing cryptic variants can be visualised using IGV. MINTIE creates a variant [SuperTranscript](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-017-1284-1) (ST) for each novel contig, inserting any new variants into the reference ST. To load these, load the following as a reference genome in IGV:
 
