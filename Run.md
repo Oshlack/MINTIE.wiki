@@ -42,17 +42,23 @@ Now make a shell script like the following:
 cases=`ls cases/*fastq.gz`
 controls=`ls controls/*fastq.gz`
 
-@<MINTIE_PATH>/tools/bin/bpipe run @<MINTIE_PATH>/params.txt <MINTIE_PATH>/MINTIE.groovy $cases $controls
+<MINTIE_PATH>/tools/bin/bpipe run @<MINTIE_PATH>/params.txt <MINTIE_PATH>/MINTIE.groovy $cases $controls
 ```
 
 Cases are run on a 1 vs. all specified controls basis. Several cases can be specified and they will be run in parallel. Be careful when running >5 simultaneous cases as bpipe might start throwing errors about too many open files. 
 
+## Visualisation ##
 
-Users might like to separate the pipeline into two parts: detection and visualisation. As the visualisation part is more time-consuming and aligns all the controls to the supertranscipt, you may want to analyse the results for significant contigs, then visualise only the samples you care about. Reducing the number of controls that you run the visualisation with is also a really good idea.
+**NOTE: the visualisation component is currently highly experimental and does not currently annotate variants reliably. Please keep this in mind if using this feature.**
+
+Users may run the visualisation pipeline like so:
 
 ```
-@<MINTIE_PATH>/tools/bin/bpipe run -u make_super_supertranscript @<MINTIE_PATH>/params.txt <MINTIE_PATH>/MINTIE.groovy $cases $controls
+<MINTIE_PATH>/tools/bin/bpipe run @<MINTIE_PATH>/params.txt -p tsv="<sample>/novel_contigs_info.tsv" -p vcf="<sample>/novel_contigs.vcf" MINTIEVIZ.groovy $cases $controls
 ```
 
-Running the above in place of the run step will run everything for cases up to collating and visualising the results. Once you've done this, you can run without the `-u make_super_supertranscript` (and fewer controls) to finish up the pipeline.
+Please ensure that the `vcf` and `tsv` output files exist from MINTIE's main pipeline output.
 
+Note that you don't need controls for this step. If controls are required, it is advisable to have few controls (1-2), as the sizes of alignment files generated from this step can be significant.
+
+This will create a [SuperTranscript](https://doi.org/10.1186/s13059-017-1284-1) per variant contig, modified by the annotated variants. For example, annotated deletions will cut out that part of the SuperTranscript, and insertions will add the variant sequence. Similar to [Clinker](https://github.com/Oshlack/Clinker), SuperTranscripts from two fusion genes will be made into a single contiguous SuperTranscript. Please see [Output](https://github.com/Oshlack/MINTIE/wiki/Output#Visualisation) for output details of this step).
