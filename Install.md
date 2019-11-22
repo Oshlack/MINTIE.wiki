@@ -74,6 +74,18 @@ A transcript-to-gene reference will also be required to estimate variant allele 
 python util/make_tx2gene_lookup.py ref/chess2.2.gtf > ref/tx2gene.txt
 ```
 
+**Note:** The transcript IDs in the `tx2gene.txt` file, must match the IDs used in the transcript reference fasta file. Alternatively to generating a lookup from the GTF file, a fasta file may also be used.
+
+```
+python util/make_tx2gene_lookup.py ref/Homo_sapiens.GRCh38.cdna.all.fa > ref/tx2gene.txt
+```
+
+Note that the fasta file records will have to contain the 'gene_symbol' property like so:
+
+```
+>ENST00000448914.1 cdna:known chromosome:GRCh38:14:22449113:22449125:1 gene:ENSG00000228985.1 gene_biotype:TR_D_gene transcript_biotype:TR_D_gene gene_symbol:TRDD3 description:T cell receptor delta diversity 3 [Source:HGNC Symbol;Acc:HGNC:12256]
+```
+
 If not running the reference script, you will have to build a gmap reference of the genome fasta like so:
 
 ```
