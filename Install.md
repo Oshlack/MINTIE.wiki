@@ -94,6 +94,18 @@ tools/bin/gmap_build -s chrom -k 15 -d gmap_genome -D ref ref/Homo_sapiens.GRCh3
 
 **NOTE: if you want to change the GTF reference, in addition to regenerating the info and tx2gene files, you will have to delete the reference caches (they are in the base directory from which you run the pipeline from, and are in the form `<name>.pickle`).**
 
+### Running on a cluster ###
+
+MINTIE uses [bpipe](http://docs.bpipe.org/Overview/Introduction/) to run its pipeline logic, which has built-in support for multiple resource manages (see [here](http://docs.bpipe.org/Guides/ResourceManagers/)). Please change the `executor` option in the `bpipe.config` file to the resource manager you are using, as indicated in bpipe's documentation. 
+
+Additionally, please ensure that modules for java 1.8, bedtools and bedops are specified in your `bpipe.config`. For example:
+
+```
+modules="java bedtools bedops"
+```
+
+If your `tools.groovy` is also expecting any specific tools to be in the path, make sure that these are specified here as well.
+
 ### Using other assemblers ###
 
 MINTIE can also be run using other assemblers such as rnaSPAdes and Trinity. If you would like to install rnaSPAdes automatically, change the commands line in `install_linux64.sh` to:
