@@ -11,7 +11,7 @@ Before downloading and running the installation script, please ensure you have [
 Now clone the git repository and run the installation script:
 
 ```
-git clone git@github.com:Oshlack/MINTIE.git
+git clone https://github.com/Oshlack/MINTIE.git
 cd MINTIE
 chmod u+x install_linux64.sh
 ./install_linux64.sh
