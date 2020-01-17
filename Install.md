@@ -40,6 +40,42 @@ python=“python"
 
 Please ensure all variables have a correct path if experiencing issues with running the tool. Note that `gmap_build` is expected to be under the same directory as `gmap`.
 
+### Troubleshooting ###
+
+#### Samtools ####
+
+Samtool's installation may fail if you do not have the [GNU curses library](http://www.gnu.org/software/ncurses/) and/or the [Zlib compression library](http://zlib.net/) installed. Please refer to the [Samtools installation documentation](https://github.com/samtools/samtools/blob/develop/INSTALL) for full installation instructions. If you are on a cluster environment and samtools is loaded via a module, ensure that samtools is listed in your modules in your `bpipe.config` and you have set samtools in your `tools.groovy` as:
+
+```
+samtools="samtools"
+```
+
+#### Python packages ####
+
+Python's requirements are installed via the installation script by running:
+```
+pip install -r requirements.txt
+```
+If this step fails, then python packages will have to be manually installed. Numpy and Pandas are best installed using [Anaconda](https://docs.continuum.io/anaconda/). For the other dependencies, please refer to each package's respective documentation for troubleshooting:
+
+* [pysam](https://pysam.readthedocs.io/en/latest/installation.html)
+* [pybedtools](https://daler.github.io/pybedtools/main.html)
+* [biopython](https://biopython.org/wiki/Download)
+* [intervaltree](https://pypi.org/project/intervaltree/)
+
+#### R packages ####
+
+Similarly with the R requirements, these are installed by running
+```
+Rscript install_R_dependencies.R
+```
+Refer to the respective tools' documentation for troubleshooting:
+
+* [dplyr](https://www.r-project.org/nosvn/pandoc/dplyr.html)
+* [data.table](https://rdatatable.gitlab.io/data.table/)
+* [edgeR](https://bioconductor.org/packages/release/bioc/html/edgeR.html)
+* [tximport](https://bioconductor.org/packages/release/bioc/html/tximport.html)
+
 ### References ###
 
 You can quickly set up the references required if you're running hg38:
@@ -62,7 +98,7 @@ gmap_genome="gmap_genome"
 tx2gene="<basedir>/MINTIE/ref/tx2gene.txt"
 ```
 
-Make sure all paths are correct in this file. Aside from downloaded references, MINTIE needs to set up a specific exon reference, so go ahead and run this script in the MINTIE directory (this script is run automatically when running `./setup_references_hg38.sh`:
+Make sure all paths are correct in this file. Aside from downloaded references, MINTIE needs to set up a specific exon reference, so go ahead and run this script in the MINTIE directory (this script is run automatically when running `./setup_references_hg38.sh`):
 
 ```
 python util/make_exon_reference.py ref/chess2.2.gtf
@@ -93,6 +129,14 @@ tools/bin/gmap_build -s chrom -k 15 -d gmap_genome -D ref ref/Homo_sapiens.GRCh3
 ```
 
 **NOTE: if you want to change the GTF reference, in addition to regenerating the info and tx2gene files, you will have to delete the reference caches (they are in the base directory from which you run the pipeline from, and are in the form `<name>.pickle`).**
+
+A reference transcriptome fasta will be generated automatically from the CHESS 2.2 reference GTF and hg38_p8.fasta. To generate this file from your GTF reference and genome of choice, run (you will need [gffread](http://ccb.jhu.edu/software/stringtie/gff.shtml#gffread)):
+
+```
+gffread chess2.2.gtf -g hg38.fa -w chess2.2.fa
+```
+
+Ensure that the genome fasta and your GTF's chromosome names match _exactly_. We recommend you remove any alternative contigs from both your GTF and fasta.
 
 ### Running on a cluster ###
 
