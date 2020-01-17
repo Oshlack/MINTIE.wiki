@@ -58,7 +58,7 @@ pip install -r requirements.txt
 ```
 If this step fails, then python packages will have to be manually installed. Numpy and Pandas are best installed using [Anaconda](https://docs.continuum.io/anaconda/). For the other dependencies, please refer to each package's respective documentation for troubleshooting:
 
-* [pysam](https://pysam.readthedocs.io/en/latest/installation.html)
+* [pysam](https://pysam.readthedocs.io/en/latest/installation.html): (requires [dependencies from htslib](https://github.com/samtools/htslib/blob/1.10.2/INSTALL) to be installed.)
 * [pybedtools](https://daler.github.io/pybedtools/main.html)
 * [biopython](https://biopython.org/wiki/Download)
 * [intervaltree](https://pypi.org/project/intervaltree/)
