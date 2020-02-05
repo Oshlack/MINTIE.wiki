@@ -70,7 +70,7 @@ Other parameters are as follows:
 * `-p fdr=0.05` significance threshold for DE testing of equivalence classes. 
 * `-p sort_ram=4G` memory limit for sorting BAM files. **NOTE: this is a per-thread setting, so please ensure the system has at least `sort_ram * threads` memory.**
 * `-p gene_filter=` optional. This is a file of gene names (one gene per line) of genes to keep in the final results file.
-* `-p var_filter=` optional. Comma-separated variants to keep in the final results file (leaving this blank keeps all variant types). Vars are EE (extended exon), NE (novel exon), NEJ (novel exon junction; may also be a truncated exon), RI (retained intron), INS (insertion/indel/ITD), UN (unknown, may be fusion or gene rearrangement), FUS (fusion or inter-genic rearrangement) and DEL (deletion or novel intron). 
+* `-p var_filter=` optional. Comma-separated variants to keep in the final results file (leaving this blank keeps all variant types). Please see the [VCF output info](https://github.com/Oshlack/MINTIE/wiki/VCF-output#info-and-format-fields) page under SVTYPE for variant abbreviations. An example setting be `-p var_filter=DEL,INS,FUS,UN` if you are only interest in TSVs for instance.
 * `-p test_mode=false` only used for running test samples; enable simple DE of equivalence classes.
 * `-p assemblyFasta=` set to a fasta file if using your own custom assembly. **NOTE that this option overrides using a pipeline-integrated assembler.**
 
