@@ -32,8 +32,6 @@ The above is the default and indicates the directories of cases and controls, an
 
 MINTIE uses [bpipe](https://github.com/ssadedin/bpipe). Please see documentation for bpipe under [http://docs.bpipe.org/](http://docs.bpipe.org/) for more information. 
 
-You should double-check the parameters in the `params.txt` file, and adjust as needed. You can also copy this file and create a custom parameters file (make sure to use `bpipe run @<your param file>` in this case). If you are running MINTIE on a cluster, also check the `bpipe.config` file and check that the executor, queue, processor and memory settings are set according to your preferences. If certain modules are required, make sure these are specified for loading in the config file (`modules="salmon R etc..."`).
-
 Now make a shell script like the following:
 
 ```
@@ -46,6 +44,37 @@ controls=`ls controls/*fastq.gz`
 ```
 
 Cases are run on a 1 vs. all specified controls basis. Several cases can be specified and they will be run in parallel. Be careful when running >5 simultaneous cases as bpipe might start throwing errors about too many open files. 
+
+### Fine tuning parameters ###
+
+Please consult the `params.txt` file and adjust as needed before running.
+
+**NOTE: The following parameters are especially important. Please ensure that Kmer and read length parameters are set accordingly:**
+
+* `-p Ks=79,49` comma-separated kmer lengths for de novo assembly. This option affects SOAPdenovotrans and rnaSPAdes (but not Trinity). **Please ensure that your read length is longer than ALL kmer lengths specified.**
+* `-p min_read_length=50` minimum read length for trimming. **Please ensure this is greater than your minimum Kmer length**.
+* `-p max_read_length=150` maximum length of sequenced reads. This option must be manually set.
+
+Other parameters are as follows:
+
+* `-p threads=8` controls the number of threads used by any multi-code-compatible part of the pipeline.
+* `-p assembly_mem=128` controls the max memory allocated to Trinity and rnaSPAdes (this option does not affect SOAPdenovotrans assembly, which is the default).
+* `-p assembler=soap` may be set to 'soap' (default), 'spades' or 'trinity'. Soap is fastest but you may get better results with the other assemblers. See [using other assemblers](https://github.com/Oshlack/MINTIE/wiki/Install#using-other-assemblers) for more information.
+* `-p scores=33` Phred scores format for Trimmomatic (you can most likely leave this option as is).
+* `-p minQScore=20` minimum quality score for Trimmomatic's LEADING parameter.
+* `-p min_gap=7` smallest INDEL/ITD size considered.
+* `-p min_clip=20` smallest extended/novel exon/rearrangement considered. 
+* `-p min_match=30,0.3` when aligning do novo assembled contigs to genome, keep only if they match by 30bp and at least 30% of the contig is aligned by default.
+* `-p min_logfc=2` minimum logFC cutoff for a novel contig associated equivalence class.
+* `-p min_cpm=0.1` minimum log CPM cutoff for equivalence class counts for the case sample.
+* `-p fdr=0.05` significance threshold for DE testing of equivalence classes. 
+* `-p sort_ram=4G` memory limit for sorting BAM files. **NOTE: this is a per-thread setting, so please ensure the system has at least `sort_ram * threads` memory.**
+* `-p gene_filter=` optional. This is a file of gene names (one gene per line) of genes to keep in the final results file.
+* `-p var_filter=` optional. Comma-separated variants to keep in the final results file (leaving this blank keeps all variant types). Vars are EE (extended exon), NE (novel exon), NEJ (novel exon junction; may also be a truncated exon), RI (retained intron), INS (insertion/indel/ITD), UN (unknown, may be fusion or gene rearrangement), FUS (fusion or inter-genic rearrangement) and DEL (deletion or novel intron). 
+* `-p test_mode=false` only used for running test samples; enable simple DE of equivalence classes.
+* `-p assemblyFasta=` set to a fasta file if using your own custom assembly. **NOTE that this option overrides using a pipeline-integrated assembler.**
+
+You may find it convenient to copy the default parameters file, modify it, and then use `bpipe run @<your param file>` upon execution. If you are running MINTIE on a cluster, also check the `bpipe.config` file and check that the executor, queue, processor and memory settings are set according to your preferences. If certain modules are required, make sure these are specified for loading in the config file (`modules="salmon R etc..."`).
 
 ## Visualisation ##
 
