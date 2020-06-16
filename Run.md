@@ -17,20 +17,20 @@ mkdir -p cases
 mkdir -p controls
 ```
 
-Either copy or symlink your desired fastq files into the respective directories for your case and control samples (note that you can rename files in your symlinks, in case you need to change file names to have a consistent mask). 
+Either copy or symlink your desired fastq files into the respective directories for your case and control samples (note that you can rename files in your symlinks, in case you need to change file names to have a consistent mask).
 
-Cases are your cancer samples in which you want to identify cryptic variants, and the controls are the samples you are testing against. Ideally, controls will be benign tissue of the same type as the tumour primary--however, as in blood-based cancers where normal of the same tissue type is difficult to acquire, remission samples, or tumours from other samples (ideally the same cancer type) can be used. More controls means more power, so aim for at least 5 but ideally more controls (20 is a good number). 
+Cases are your cancer samples in which you want to identify cryptic variants, and the controls are the samples you are testing against. Ideally, controls will be benign tissue of the same type as the tumour primary--however, as in blood-based cancers where normal of the same tissue type is difficult to acquire, remission samples, or tumours from other samples (ideally the same cancer type) can be used. More controls means more power, so aim for at least 5 but ideally more controls (20 is a good number).
 
-Make sure your fastq files match the pattern found in your `params.txt` file: 
+Make sure your fastq files match the pattern found in your `params.txt` file:
 
 ```
 -p fastqCaseFormat=cases/%_R*.fastq.gz
 -p fastqControlFormat=controls/%_R*.fastq.gz
 ```
 
-The above is the default and indicates the directories of cases and controls, and that the fastq files are in `<sample>_R*.fastq.gz` format, where the `*` refers to the paired read number (i.e. R1 and R2). 
+The above is the default and indicates the directories of cases and controls, and that the fastq files are in `<sample>_R*.fastq.gz` format, where the `*` refers to the paired read number (i.e. R1 and R2).
 
-MINTIE uses [bpipe](https://github.com/ssadedin/bpipe). Please see documentation for bpipe under [http://docs.bpipe.org/](http://docs.bpipe.org/) for more information. 
+MINTIE uses [bpipe](https://github.com/ssadedin/bpipe). Please see documentation for bpipe under [http://docs.bpipe.org/](http://docs.bpipe.org/) for more information.
 
 Now make a shell script like the following:
 
@@ -43,7 +43,7 @@ controls=`ls controls/*fastq.gz`
 <MINTIE_PATH>/tools/bin/bpipe run @<MINTIE_PATH>/params.txt <MINTIE_PATH>/MINTIE.groovy $cases $controls
 ```
 
-Cases are run on a 1 vs. all specified controls basis. Several cases can be specified and they will be run in parallel. Be careful when running >5 simultaneous cases as bpipe might start throwing errors about too many open files. 
+Cases are run on a 1 vs. all specified controls basis. Several cases can be specified and they will be run in parallel. Be careful when running >5 simultaneous cases as bpipe might start throwing errors about too many open files.
 
 ### Fine tuning parameters ###
 
@@ -62,19 +62,27 @@ Other parameters are as follows:
 * `-p assembler=soap` may be set to 'soap' (default), 'spades' or 'trinity'. Soap is fastest but you may get better results with the other assemblers. See [using other assemblers](https://github.com/Oshlack/MINTIE/wiki/Install#using-other-assemblers) for more information.
 * `-p scores=33` Phred scores format for Trimmomatic (you can most likely leave this option as is).
 * `-p minQScore=20` minimum quality score for Trimmomatic's LEADING parameter.
-* `-p min_gap=7` smallest INDEL/ITD size considered.
-* `-p min_clip=20` smallest extended/novel exon/rearrangement considered. 
+* `-p min_gap=7` smallest INDEL/ITD size considered. **NOTE: lowering this will enable you to detect smaller variants, at the expense of more false positives.**
+* `-p min_clip=20` smallest extended/novel exon/rearrangement considered. **NOTE: lowering this will enable you to detect smaller variants, at the expense of more false positives.**
 * `-p min_match=30,0.3` when aligning do novo assembled contigs to genome, keep only if they match by 30bp and at least 30% of the contig is aligned by default.
-* `-p min_logfc=2` minimum logFC cutoff for a novel contig associated equivalence class.
+* `-p min_logfc=5` minimum logFC cutoff for a novel contig associated equivalence class.
 * `-p min_cpm=0.1` minimum log CPM cutoff for equivalence class counts for the case sample.
-* `-p fdr=0.05` significance threshold for DE testing of equivalence classes. 
+* `-p fdr=0.05` significance threshold for DE testing of equivalence classes.
 * `-p sort_ram=4G` memory limit for sorting BAM files. **NOTE: this is a per-thread setting, so please ensure the system has at least `sort_ram * threads` memory.**
 * `-p gene_filter=` optional. This is a file of gene names (one gene per line) of genes to keep in the final results file.
 * `-p var_filter=` optional. Comma-separated variants to keep in the final results file (leaving this blank keeps all variant types). Please see the [VCF output info](https://github.com/Oshlack/MINTIE/wiki/VCF-output#info-and-format-fields) page under SVTYPE for variant abbreviations. An example setting be `-p var_filter=DEL,INS,FUS,UN` if you are only interest in TSVs for instance.
 * `-p test_mode=false` only used for running test samples; enable simple DE of equivalence classes.
 * `-p assemblyFasta=` set to a fasta file if using your own custom assembly. **NOTE that this option overrides using a pipeline-integrated assembler.**
 
-You may find it convenient to copy the default parameters file, modify it, and then use `bpipe run @<your param file>` upon execution. If you are running MINTIE on a cluster, also check the `bpipe.config` file and check that the executor, queue, processor and memory settings are set according to your preferences. If certain modules are required, make sure these are specified for loading in the config file (`modules="salmon R etc..."`).
+You may find it convenient to copy the default parameters file, modify it, and then use `bpipe run @<your param file>` upon execution.
+
+#### Running MINTIE on a cluster ####
+
+If you are running MINTIE on a cluster, also check the `bpipe.config` file and check that the executor, queue, processor and memory settings are set according to your preferences. Please see the [bpipe documentation](http://docs.bpipe.org/Guides/ResourceManagers/) to ensure that your resource manager is supported, and that it is correctly set via the `executor` variable.
+
+If certain modules are required, make sure these are specified for loading in the config file (`modules="salmon R etc..."`).
+
+One very important parameter to set correctly is the `concurrency` option. This determines the number of processes the pipeline spawns at any one time. Note that this include the processes requested by each job, i.e. a single job requiring 8 procs will count as 8 towards the concurrency cap. Be careful to not set this too high, as running the pipeline with many cases and controls could overwhelm your server.
 
 ## Visualisation ##
 
