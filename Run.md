@@ -19,7 +19,9 @@ mkdir -p controls
 
 Either copy or symlink your desired fastq files into the respective directories for your case and control samples (note that you can rename files in your symlinks, in case you need to change file names to have a consistent mask).
 
-Cases are your cancer samples in which you want to identify cryptic variants, and the controls are the samples you are testing against. Ideally, controls will be benign tissue of the same type as the tumour primary--however, as in blood-based cancers where normal of the same tissue type is difficult to acquire, remission samples, or tumours from other samples (ideally the same cancer type) can be used. More controls means more power, so aim for at least 5 but ideally more controls (20 is a good number).
+Cases are your cancer samples in which you want to identify cryptic variants, and the controls are the samples you are testing against. Ideally, controls will be benign tissue of the same type as the tumour primary--however, as in blood-based cancers where normal of the same tissue type is difficult to acquire, remission samples, or tumours from other samples (ideally the same cancer type) can be used. More controls means more power, so aim for at least 5 but ideally more controls (10-15 is a good number).
+
+**NOTE:** We don't recommend running MINTIE with a large number of controls (>20), as this can lead to significant overhead for the pipeline manager, as well as significant memory requirements and compute time when collating the data.
 
 Make sure your fastq files match the pattern found in your `params.txt` file:
 
@@ -76,13 +78,24 @@ Other parameters are as follows:
 
 You may find it convenient to copy the default parameters file, modify it, and then use `bpipe run @<your param file>` upon execution.
 
-#### Running MINTIE on a cluster ####
+### Running MINTIE on a cluster ###
 
 If you are running MINTIE on a cluster, also check the `bpipe.config` file and check that the executor, queue, processor and memory settings are set according to your preferences. Please see the [bpipe documentation](http://docs.bpipe.org/Guides/ResourceManagers/) to ensure that your resource manager is supported, and that it is correctly set via the `executor` variable.
 
 If certain modules are required, make sure these are specified for loading in the config file (`modules="salmon R etc..."`).
 
 One very important parameter to set correctly is the `concurrency` option. This determines the number of processes the pipeline spawns at any one time. Note that this include the processes requested by each job, i.e. a single job requiring 8 procs will count as 8 towards the concurrency cap. Be careful to not set this too high, as running the pipeline with many cases and controls could overwhelm your server.
+
+### Running up to a certain step ###
+
+Using [bpipe's](http://docs.bpipe.org/Commands/run/) `-u` parameter, it is possible to run MINTIE up to a certain stage only. This can be useful if you want to run the assembly step only, for example, and run the rest of the pipeline later. The stages are described in the `MINTIE.groovy` file (each step looks like `run_salmon = {...}` for example).
+
+Running up to the assembly step only can be done as follows:
+
+```
+<MINTIE_PATH>/tools/bin/bpipe run -u create_salmon_index @<MINTIE_PATH>/params.txt \
+  <MINTIE_PATH>/MINTIE.groovy
+```
 
 ## Visualisation ##
 
@@ -91,7 +104,9 @@ One very important parameter to set correctly is the `concurrency` option. This 
 Users may run the visualisation pipeline like so:
 
 ```
-<MINTIE_PATH>/tools/bin/bpipe run @<MINTIE_PATH>/params.txt -p tsv="<sample>/novel_contigs_info.tsv" -p vcf="<sample>/novel_contigs.vcf" MINTIEVIZ.groovy $cases $controls
+<MINTIE_PATH>/tools/bin/bpipe run @<MINTIE_PATH>/params.txt \
+  -p tsv="<sample>/novel_contigs_info.tsv" -p vcf="<sample>/novel_contigs.vcf" \
+  MINTIEVIZ.groovy $cases $controls
 ```
 
 Please ensure that the `vcf` and `tsv` output files exist from MINTIE's main pipeline output.
