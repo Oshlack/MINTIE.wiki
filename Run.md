@@ -97,6 +97,22 @@ Running up to the assembly step only can be done as follows:
   <MINTIE_PATH>/MINTIE.groovy
 ```
 
+### Running MINTIE without controls ###
+
+MINTIE can be run without controls, for troubleshooting purposes, or if no controls are available (note that this will increase the false positive rate significantly). To do this, set the `run_de_step` flag to 'true' in the `params.txt` file:
+
+```
+-p run_de_step=true
+```
+
+Then run MINTIE as follows (note no controls are specified):
+
+```
+<MINTIE_PATH>/tools/bin/bpipe run @<MINTIE_PATH>/params.txt <MINTIE_PATH>/MINTIE.groovy $cases
+```
+
+The output should be mostly the same, however, some fields related to DE will be missing from the results file.
+
 ## Visualisation ##
 
 **NOTE: the visualisation component is currently highly experimental and does not currently annotate variants reliably. Please keep this in mind if using this feature.**

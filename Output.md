@@ -22,6 +22,7 @@ Output fields are:
 * variant_id: an assigned variant ID (matches the VCF file).
 * partner_id: fusions and junctions will have two coordinates and thus two variants.
 * VAF: a rough variant allele estimate. See [VAF](https://github.com/Oshlack/MINTIE/wiki/Output#VAF).
+* vars_in_contig: the number of variants found on the aligned contig.
 * varsize: size of the variant on the genome.
 * contig_varsize: variant size on the contig.
 * cpos: position on the contig where the variant occurs.
@@ -30,16 +31,16 @@ Output fields are:
 * spliced_exon: whether this is an novel/extended exon variant with a matching junction.
 * overlaps_exon: whether this variant overlaps any reference exon.
 * overlaps_gene: whether this variant overlaps any reference gene.
-* valid_motif: whether the variant has a valid splice motif.
+* valid_motif: whether the variant has a valid splice motif. Some variants will not be tested (e.g. TSVs or splice variants at known boundaries).
 * logFC: maximum log fold change of the EC(s) associated with this variant vs. controls.
 * Pvalue: minimum p value of the EC(s) associated with this variant vs. controls.
 * FDR: corrected p value.
 * TPM: length-corrected transcript-per-million estimate for the variant contig.
 * mean_WT_TPM: mean length-corrected transcript-per-million estimate all wild-type genes associated with this EC.
 * ec_names: unique names of all equivalence classes associated with this variant contig.
-* n_contigs_in_ec: number of _de novo_ assembled contigs in the given equivalence class. 
+* n_contigs_in_ec: number of _de novo_ assembled contigs in the given equivalence class.
 * case_reads: total counts for all ECs associated with the contig in the case sample.
-* control_reads: total counts for all ECs associated with the contig in the control samples.
+* controls_total_reads: total read counts for all ECs associated with the contig in the control samples.
 * contig_id: contig name from _de novo_ assembly.
 * unique_contig_ID: for the visualisation output (see below), this will be the ID of the modified SuperTranscipt for this variant contig.
 * contig_len: length of the contig (sequence length).
@@ -47,7 +48,7 @@ Output fields are:
 
 ## VAF
 
-The variant allele frequency (VAF) measures the proportion of supporting reads for the variant, over the total reads. A true VAF calculation is difficult to obtain without aligning reads to the genome. We therefore calculate an approximate VAF using a second run of Salmon on the reference transcriptome + novel identified contigs. We obtain transcripts-per-million (TPM) estimates of the variant contig, as well as the mean TPM of all wild-type (WT) genes associated with all ECs associated with the given contig. TPMs are obtained from [tximport](https://doi.org/10.12688/f1000research.7563.2). The VAF calculation is then simply the contig TPM, divided by the contig TPM plus the mean WT TPM. Keep in mind that this is a rough estimate of the VAF, and will not be highly accurate.
+The variant allele frequency (VAF) measures the proportion of supporting reads for the variant, over the total reads. A true VAF calculation is difficult to obtain without aligning reads to the genome. We therefore calculate an approximate VAF using Salmon's transcript quantification output. We obtain transcripts-per-million (TPM) estimates of the variant contig, as well as the mean TPM of all wild-type (WT) genes associated with all ECs associated with the given contig. TPMs are obtained from [tximport](https://doi.org/10.12688/f1000research.7563.2). The VAF calculation is then simply the contig TPM, divided by the contig TPM plus the mean WT TPM. Keep in mind that this is a rough estimate of the VAF, and will not be highly accurate.
 
 ## Visualisation
 
@@ -67,4 +68,4 @@ Back in your sample folder, you will also need to load these files:
 * `<sample>/<sample>_blocks_supertranscript.bed`: mark merged exonic regions (number may not necessarily be the reference exon number)
 * `<sample>/<sample>_genes_supertranscript.bed`: mark where the gene would sit on the ST reference.
 
-You can use the `expected_ST_alignment` and `real_ST_alignment` fields in your results files to check each ST of interest. 
+You can use the `expected_ST_alignment` and `real_ST_alignment` fields in your results files to check each ST of interest.
