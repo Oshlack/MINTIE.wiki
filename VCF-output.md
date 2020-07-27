@@ -46,12 +46,13 @@ The INFO fields are described as follows:
     2. DEL (deletion) -- aligned section of contig that does not contain part of the reference sequence.
     3. EE (extended exon) -- contig alignment extends past an exon boundary.
     4. FUS (fusion) -- contig involving hard-clipping (one part of the contig aligns to one part of the genome, and the other part aligns elsewhere). Fusions do not have to involved genes, although in our filtering, we require at least one gene to be involved in all cryptic variants.
-    5. INS (insertion) -- aligned section of the contig that is not in the reference. This could be a tandem duplication, but is not annotated as such yet. Finer annotation is required to call such events.
-    6. NE (novel exon) -- an aligned block that does not cross any existing exons. May be intronic or intergenic.
-    7. NEJ (novel exon junction) -- spliced contig where neither junction boundary matches the reference.
-    8. PNJ (partial novel junction) -- spliced contig where one junction matches a known boundary (the other side is unknown).
-    9. RI (retained intron) -- a contig block that spans a whole intron.
-    10. UN (unknown) -- by default, all soft-clipped contigs are classified as unknown at the moment. These variants need to be better annotated.
+    5. IGR (intragenic rearrangement) -- hard clipped contig where both parts align within the same gene(s).
+    6. INS (insertion) -- aligned section of the contig that is not in the reference. This could be a tandem duplication, but is not annotated as such yet. Finer annotation is required to call such events.
+    7. NE (novel exon) -- an aligned block that does not cross any existing exons. May be intronic or intergenic.
+    8. NEJ (novel exon junction) -- spliced contig where neither junction boundary matches the reference.
+    9. PNJ (partial novel junction) -- spliced contig where one junction matches a known boundary (the other side is unknown).
+    10. RI (retained intron) -- a contig block that spans a whole intron.
+    11. UN (unknown) -- by default, all soft-clipped contigs are classified as unknown at the moment. These variants need to be better annotated.
 
 ### Representing variants using the ALT field
 
