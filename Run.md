@@ -54,8 +54,8 @@ Please consult the `params.txt` file and adjust as needed before running.
 **NOTE: The following parameters are especially important. Please ensure that Kmer and read length parameters are set accordingly:**
 
 * `-p Ks=79,49` comma-separated kmer lengths for de novo assembly. This option affects SOAPdenovotrans and rnaSPAdes (but not Trinity). **Please ensure that your read length is longer than ALL kmer lengths specified.**
-* `-p min_read_length=50` minimum read length for trimming. **Please ensure this is greater than your minimum Kmer length**.
-* `-p max_read_length=150` maximum length of sequenced reads. This option must be manually set.
+* `-p min_read_length=50` minimum read length for trimming. **NOTE: Please ensure this is greater than your minimum Kmer length**.
+* `-p min_contig_len=150` minimum length required for for assembled contig to be kept.
 
 Other parameters are as follows:
 
