@@ -65,6 +65,8 @@ MINTIE has a number of rules for classifying variants, and considering certain v
 
 See [variant types](https://github.com/Oshlack/MINTIE/wiki/VCF-output#info-and-format-fields). In the table '-' indicates that the criteria is not checked. 'Spliced contig' refers to splicing of any kind occurring in the alignment (at least one gap in the alignment). 'Spliced exon' refers to a novel block (EE/NE) with a matched splice junction (NEJ/PNJ).
 
+One other special criterion is that any variant directly at a fusion (i.e. hard-clip) boundary is automatically retained as a variant of interest, regardless of other criteria.
+
 ## VAF
 
 The variant allele frequency (VAF) measures the proportion of supporting reads for the variant, over the total reads. A true VAF calculation is difficult to obtain without aligning reads to the genome. We therefore calculate an approximate VAF using Salmon's transcript quantification output. We obtain transcripts-per-million (TPM) estimates of the variant contig, as well as the mean TPM of all wild-type (WT) genes associated with all ECs associated with the given contig. TPMs are obtained from [tximport](https://doi.org/10.12688/f1000research.7563.2). The VAF calculation is then simply the contig TPM, divided by the contig TPM plus the mean WT TPM. Keep in mind that this is a rough estimate of the VAF, and will not be highly accurate.
