@@ -50,18 +50,18 @@ Output fields are:
 
 MINTIE has a number of rules for classifying variants, and considering certain variants as ones of interest. Firstly, the de novo assembled contig must have a length of at least 100, the contig ECC must have a CPM > 0.1 and be significant with logFC > 5 if using controls. Secondly, upon alignment, the contig must map to the genome with at least 30bp and 30% of its total length (by default). All these thresholds are defaults are can be adjusted in the `params.txt` file. Once the contig passes all these checks, more variant-specific criteria are applied:
 
-| variant | clipping | spliced contig | varsize | overlaps gene | overlaps exon | spliced exon | valid motif | intergenic | special criteria |
-| -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
-| FUS | hard | - | >min_clip | Y | - | - | - | - | - |
-| IGR | hard  | -  | >min_clip  | Y  | -  | -  | - | - | within same gene |
-| UN | soft | - | >min_clip | Y | - | - | - | - | - |
-| DEL   | -  | Y  | >min_gap  | Y  | Y  | -  | -  | -  |   |
-| INS   | -  | Y  | >min_gap  | Y  | Y  | -  | -  | -  |   |
-| AS | - | Y | - | Y | Y | - | - | - | novel splice btw. 2 known sites |
-| NE/EE   | -  | Y  | >min_clip  | Y  | N  | Y  | Y  | - |  |
-| NE (intergenic)   | -  | Y  | >min_clip  | Y  | N  | Y  | -  | Y |  |
-| NEJ/PNJ (truncated exon/novel intron)  | -  | Y  | >min_gap  | Y  | Y | - | Y  | -  |  |
-| RI   | -  | Y  | >min_clip  | Y  | N | -  | - | N  |  |
+| variant | clipping | spliced contig | varsize | overlaps gene | overlaps exon | spliced exon | valid motif | special criteria |
+| -- | -- | -- | -- | -- | -- | -- | -- | -- |
+| FUS | hard | - | >min_clip | Y | - | - | - | - |
+| IGR | hard  | -  | >min_clip  | Y  | -  | -  | - | within same gene |
+| UN | soft | - | >min_clip | Y | - | - | - | - |
+| DEL   | -  | Y  | >min_gap  | Y  | Y  | -  | -  |
+| INS   | -  | Y  | >min_gap  | Y  | Y  | -  | -  |
+| AS | - | Y | - | Y | Y | - | - | novel splice btw. 2 known sites |
+| NE/EE   | -  | Y  | >min_clip  | Y  | N  | Y  | Y  |  |
+| NE (intergenic)   | -  | Y | >min_clip  | N  | N  | Y  | - |
+| NEJ/PNJ (truncated exon/novel intron)  | -  | Y  | >min_gap  | Y  | Y | - | Y  |  |
+| RI   | -  | Y  | >min_clip  | Y  | N | -  | - |  |
 
 See [variant types](https://github.com/Oshlack/MINTIE/wiki/VCF-output#info-and-format-fields). In the table '-' indicates that the criteria is not checked. 'Spliced contig' refers to splicing of any kind occurring in the alignment (at least one gap in the alignment). 'Spliced exon' refers to a novel block (EE/NE) with a matched splice junction (NEJ/PNJ).
 
