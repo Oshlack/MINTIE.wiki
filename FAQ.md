@@ -21,3 +21,23 @@ If your variant _is_ assembled. Note the contig ID (IGV will tell you the read n
 4. `annotate.log`: check if your contig ID appears. The log file should state a reason why the contig was filtered out.
 
 If none of these steps work, please report an [issue](https://github.com/Oshlack/MINTIE/issues) and we can look into it!
+
+
+### MINTIE gives me too many results! How do I prioritise my variants?
+
+In some cases, MINTIE may return a large number of results, especially when not using controls. There is some risk in removing true positives when using these features, but  To address this MINTIE has some standard ways of filtering in the `params.txt` file:
+
+* *Gene lists*: if you are interested in only a subset of genes, you can supply a file of genes (one per line) and specify the path parameters file.
+* *Variant type*: if you are, for example, uninterested in splice variants, you can filter on certain [variant types](https://github.com/Oshlack/MINTIE/wiki/VCF-output#info-and-format-fields). These can be specified as a comma-separated list.
+* *CPM & logFC*: the CPM cutoff and minimum logFC can be changed.
+
+These measures may still be inadequate. And thus, MINTIE provides a number of extra fields that can be used to filter the results down using something like R, python or excel:
+
+* *VAF*: this is a rough variant allele frequency estimate. Filtering beyond a low fraction (e.g. >0.1) may help refine results.
+* *case_reads*: similar to filtering CPM, a higher threshold can be added to the number of reads within the variant EC. >10 for example might be a good threshold.
+* *control_reads*: if controls were used, try filtering on low control counts, for example <10 control reads.
+* *vars_in_contig*: this is the number of variants found on the given de novo assembled contig. High numbers of variants likely point to poor alignment. Filtering, for example, <10 for `vars_in_contig` may help remove false positives.
+
+Sorting the list by p-value (if controls were used) or case_reads (if no controls were used) may help with prioritisation.
+
+Of course, there is always a risk of removing true positives when using these strategies, especially if your variant of interest is lowly expressed, so caution is advised.

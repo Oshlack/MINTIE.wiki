@@ -55,7 +55,7 @@ Please consult the `params.txt` file and adjust as needed before running.
 
 * `-p Ks=79,49` comma-separated kmer lengths for de novo assembly. This option affects SOAPdenovotrans and rnaSPAdes (but not Trinity). **Please ensure that your read length is longer than ALL kmer lengths specified.**
 * `-p min_read_length=50` minimum read length for trimming. **NOTE: Please ensure this is greater than your minimum Kmer length**.
-* `-p min_contig_len=150` minimum length required for for assembled contig to be kept.
+* `-p min_contig_len=100` minimum length required for for assembled contig to be kept.
 
 Other parameters are as follows:
 
@@ -73,7 +73,7 @@ Other parameters are as follows:
 * `-p sort_ram=4G` memory limit for sorting BAM files. **NOTE: this is a per-thread setting, so please ensure the system has at least `sort_ram * threads` memory.**
 * `-p gene_filter=` optional. This is a file of gene names (one gene per line) of genes to keep in the final results file.
 * `-p var_filter=` optional. Comma-separated variants to keep in the final results file (leaving this blank keeps all variant types). Please see the [VCF output info](https://github.com/Oshlack/MINTIE/wiki/VCF-output#info-and-format-fields) page under SVTYPE for variant abbreviations. An example setting be `-p var_filter=DEL,INS,FUS,UN` if you are only interest in TSVs for instance.
-* `-p splice_motif_mismatch=0` number of mismatches allowed when checking canonical splice motifs. 0 = no mismatches allowed, 1 = allows a single mismatch (total) across both the donor and acceptor sites. 2 = allows two mismatches (one in both donor and acceptor), 3 = motifs are not checked but are returned for splices variants, 4 = motifs are not checked or returned.
+* `-p splice_motif_mismatch=0` number of mismatches allowed when checking [canonical splice motifs](https://en.wikipedia.org/wiki/RNA_splicing). 0 = no mismatches allowed, 1 = allows a single mismatch (total) across both the donor and acceptor sites. 2 = allows two mismatches (one in both donor and acceptor), 3 = motifs are not checked but are returned for splices variants, 4 = motifs are not checked or returned. **NOTE that motif checking does not distinguish between donor or acceptor when checking single splice sites (either motif is acceptable).**
 * `-p assemblyFasta=` set to a fasta file if using your own custom assembly. **NOTE that this option overrides using a pipeline-integrated assembler.**
 * `-p run_de_step=true` whether to run the differential expression step. See [Running MINTIE without controls](https://github.com/Oshlack/MINTIE/wiki/Run#running-mintie-without-controls).
 
