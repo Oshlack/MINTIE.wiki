@@ -60,10 +60,10 @@ MINTIE has a number of rules for classifying variants, and considering certain v
 | AS | - | Y | - | Y | Y | - | - | novel splice btw. 2 known sites |
 | NE/EE   | -  | Y  | >min_clip  | Y  | N  | Y  | Y  |  |
 | NE (intergenic)   | -  | Y | >min_clip  | N  | N  | Y  | - |
-| NEJ/PNJ (truncated exon/novel intron)  | -  | Y  | >min_gap  | Y  | Y | - | Y  |  |
+| NEJ/PNJ (truncated exon/novel intron)  | -  | Y  | >min_gap  | Y  | Y | Y | Y  |  |
 | RI   | -  | Y  | >min_clip  | Y  | N | -  | - |  |
 
-See [variant types](https://github.com/Oshlack/MINTIE/wiki/VCF-output#info-and-format-fields). In the table '-' indicates that the criteria is not checked. 'Spliced contig' refers to splicing of any kind occurring in the alignment (at least one gap in the alignment). 'Spliced exon' refers to a novel block (EE/NE) with a matched splice junction (NEJ/PNJ).
+See [variant types](https://github.com/Oshlack/MINTIE/wiki/VCF-output#info-and-format-fields). In the table '-' indicates that the criteria is not checked. 'Spliced contig' refers to splicing of any kind occurring in the alignment (at least one gap in the alignment). 'Spliced exon' refers to a novel block (EE/NE) with a matched splice junction (NEJ/PNJ), or truncated exon/novel intron variant.
 
 One other special criterion is that any variant directly at a fusion (i.e. hard-clip) boundary is automatically retained as a variant of interest, regardless of other criteria.
 
