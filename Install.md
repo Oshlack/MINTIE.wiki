@@ -8,13 +8,14 @@
 
 Before downloading and running the installation script, please ensure you have [R v3.2+](https://www.r-project.org/) and [Python 3.7+](https://www.python.org/downloads/) installed. We recommend that Python 3 is installed via [Anaconda](https://www.anaconda.com/distribution/).
 
-Now clone the git repository and run the installation script:
+[Download the latest release](https://github.com/Oshlack/MINTIE/releases), then run:
 
 ```
-git clone https://github.com/Oshlack/MINTIE.git
-cd MINTIE
+tar -xvzf MINTIE-v0.3.0.tar.gz
+MINTIE-v0.3.0
 chmod u+x install_linux64.sh
 ./install_linux64.sh
+./setup_references_hg38.sh
 ```
 
 Some software may need to be installed manually if the automated installer fails.
