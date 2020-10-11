@@ -12,7 +12,7 @@ Before downloading and running the installation script, please ensure you have [
 
 ```
 tar -xvzf MINTIE-v0.3.0.tar.gz
-MINTIE-v0.3.0
+cd MINTIE-v0.3.0
 chmod u+x install_linux64.sh
 ./install_linux64.sh
 ./setup_references_hg38.sh
