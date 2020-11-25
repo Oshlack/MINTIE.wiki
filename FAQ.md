@@ -1,5 +1,9 @@
 ## Frequently Asked Questions
 
+### I don't have any controls, can I still run MINTIE?
+
+Yes! See [Running MINTIE without controls](https://github.com/Oshlack/MINTIE/wiki/Run#running-mintie-without-controls).
+
 ### Why couldn't MINTIE find my variant?
 
 If you're looking for a specific variant that you know is in your data, and MINTIE doesn't find it, there are a number of possible reasons for this. Some common reasons for this are:
