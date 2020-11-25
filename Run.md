@@ -100,10 +100,10 @@ Running up to the assembly step only can be done as follows:
 
 ### Running MINTIE without controls ###
 
-MINTIE can be run without controls, for troubleshooting purposes, or if no controls are available (note that this will increase the false positive rate significantly). To do this, set the `run_de_step` flag to 'true' in the `params.txt` file:
+MINTIE can be run without controls, for troubleshooting purposes, or if no controls are available (note that this will increase the false positive rate significantly). To do this, set the `run_de_step` flag to 'false' in the `params.txt` file:
 
 ```
--p run_de_step=true
+-p run_de_step=false
 ```
 
 Then run MINTIE as follows (note no controls are specified):
