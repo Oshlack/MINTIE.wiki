@@ -113,21 +113,3 @@ Then run MINTIE as follows (note no controls are specified):
 ```
 
 The output should be mostly the same, however, some fields related to DE will be missing from the results file.
-
-## Visualisation ##
-
-**NOTE: the visualisation component is currently highly experimental and does not currently annotate variants reliably. Please keep this in mind if using this feature.**
-
-Users may run the visualisation pipeline like so:
-
-```
-<MINTIE_PATH>/tools/bin/bpipe run @<MINTIE_PATH>/params.txt \
-  -p tsv="<sample>/novel_contigs_info.tsv" -p vcf="<sample>/novel_contigs.vcf" \
-  MINTIEVIZ.groovy $cases $controls
-```
-
-Please ensure that the `vcf` and `tsv` output files exist from MINTIE's main pipeline output.
-
-Note that you don't need controls for this step. If controls are required, it is advisable to have few controls (1-2), as the sizes of alignment files generated from this step can be significant.
-
-This will create a [SuperTranscript](https://doi.org/10.1186/s13059-017-1284-1) per variant contig, modified by the annotated variants. For example, annotated deletions will cut out that part of the SuperTranscript, and insertions will add the variant sequence. Similar to [Clinker](https://github.com/Oshlack/Clinker), SuperTranscripts from two fusion genes will be made into a single contiguous SuperTranscript. Please see [Output](https://github.com/Oshlack/MINTIE/wiki/Output#Visualisation) for output details of this step).
