@@ -51,11 +51,11 @@ Cases are run on a 1 vs. all specified controls basis. Several cases can be spec
 
 Please consult the `params.txt` file and adjust as needed before running.
 
-**NOTE: The following parameters are especially important. Please ensure that Kmer and read length parameters are set accordingly:**
+**NOTE: The following parameters are especially important. Please ensure that Kmer and read length parameters are set accordingly (check the [FAQ](https://github.com/Oshlack/MINTIE/wiki/FAQ#how-do-the-config-parameters-k-mer-ks-minimum-read-length-min_read_length-and-minimum-contig-length-min_contig_len-influence-sensitivity) for more information:**
 
 * `-p Ks=79,49` comma-separated kmer lengths for de novo assembly. This option affects SOAPdenovotrans and rnaSPAdes (but not Trinity). **Please ensure that your read length is longer than ALL kmer lengths specified.**
 * `-p min_read_length=50` minimum read length for trimming. **NOTE: Please ensure this is greater than your minimum Kmer length**.
-* `-p min_contig_len=100` minimum length required for for assembled contig to be kept.
+* `-p min_contig_len=100` minimum length required for assembled contig to be kept.
 
 Other parameters are as follows:
 
