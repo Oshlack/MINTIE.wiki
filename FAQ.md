@@ -6,7 +6,7 @@ Yes! See [Running MINTIE without controls](https://github.com/Oshlack/MINTIE/wik
 
 ### Why couldn't MINTIE find my variant?
 
-If you're looking for a specific variant that you know is in your data, and MINTIE doesn't find it, there are a number of possible reasons for this. Some common reasons for this are:
+If you're looking for a specific variant that you know is in your data, and MINTIE doesn't find it, there are a number of possible reasons for this. For example:
 
 1. _Your variant is not novel_: we use the [CHESS](http://ccb.jhu.edu/chess/) reference, which is a comprehensive set of normal transcription. Make sure to cross-check this reference with your expected novel variant.
 2. _Your variant is lowly expressed_: your variant may fail to be assembled, or may be filtered out at the DE step, if it is lowly expressed.
@@ -29,7 +29,7 @@ If none of these steps work, please report an [issue](https://github.com/Oshlack
 
 ### MINTIE gives me too many results! How do I prioritise my variants?
 
-In some cases, MINTIE may return a large number of results, especially when not using controls. There is some risk in removing true positives when using these features, but  To address this MINTIE has some standard ways of filtering in the `params.txt` file:
+In some cases, MINTIE may return a large number of results, especially when not using controls. There is some risk in removing true positives when using these feature. To address this, MINTIE has some standard ways of filtering in the `params.txt` file:
 
 * *Gene lists*: if you are interested in only a subset of genes, you can supply a file of genes (one per line) and specify the path parameters file.
 * *Variant type*: if you are, for example, uninterested in splice variants, you can filter on certain [variant types](https://github.com/Oshlack/MINTIE/wiki/VCF-output#info-and-format-fields). These can be specified as a comma-separated list.
@@ -45,3 +45,11 @@ These measures may still be inadequate. And thus, MINTIE provides a number of ex
 Sorting the list by p-value (if controls were used) or case_reads (if no controls were used) may help with prioritisation.
 
 Of course, there is always a risk of removing true positives when using these strategies, especially if your variant of interest is lowly expressed, so caution is advised.
+
+### How do the config parameters k-mer (`Ks`), minimum read length (`min_read_length`) and minimum contig length (`min_contig_len`) influence sensitivity?
+
+Using a range of k-mer sizes, all shorter than your read length, is recommended. In general, shorter k-mers may aid in reconstructing contigs as they are more likely to appear in your reads. The consequence of this, is that shorter sequences are more likely to be repeated in your reference transcriptome. Shorter k-mers are thus likely to create more false positive results, while longer k-mer lengths may result in the variant contig not being assembled. We therefore recommend a range of k-mer values, calibrated to your read length.
+
+Minimum read length is used for trimming reads and should be greater than your smallest k-mer value. Longer read lengths will improve your assembly in general, but only up to a point (see [Chang et al](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0094825)), so keep this parameter as close to your read length as possible, while considering the base quality profile of reads. 
+
+Minimum contig length filters out anything below this size from the transcriptome assembly. This should be set higher than your read size. Setting this parameter too high may remove true positive transcripts and decrease sensitivity, particularly with SOAPdenovotrans for example, which can assemble short variant contigs. Setting this to something like 1.5x your read length (of a single read) would be a good rule of thumb.
