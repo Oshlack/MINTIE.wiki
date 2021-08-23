@@ -25,7 +25,7 @@ Output fields are:
 * vars_in_contig: the number of variants found on the aligned contig.
 * varsize: size of the variant on the genome.
 * contig_varsize: variant size on the contig.
-* cpos: position on the contig where the variant occurs.
+* cpos: position on the contig where the variant occurs (**note:** this is the variant position on the contig irrespective of alignment direction).
 * large_varsize: whether the variant size passes the min_clip threshold (default 30).
 * is_contig_spliced: whether the contig is spliced in any way (contains gaps).
 * spliced_exon: whether this is an novel/extended exon variant with a matching junction.
