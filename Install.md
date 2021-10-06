@@ -1,10 +1,71 @@
-***
-
-**Mac users:** please note that SOAPdenovo-trans (MINTIE's default assember) is not compatible with OS X. Please see the 'using other assemblers' section to use rnaSPAdes or Trinity instead, or input a custom assembly. Additionally, the installation script has not been tested on OS X, but an automated installation script for OS X is planned in the future.
-
-***
-
 ## Installation
+
+The easiest way to install MINTIE is to first install [Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html). 
+
+Due to MINTIE's large number of dependencies, we recommend using [mamba](https://anaconda.org/conda-forge/mamba) for installation as it will make everything faster. You can install it via:
+
+```
+conda install -c conda-forge mamba
+```
+
+Now install MINTIE:
+
+```
+mamba create -c conda-forge -c bioconda -n mintie mintie
+conda activate mintie
+```
+
+This will create a new conda environment with MINTIE and its dependencies. This is recommended to avoid conflicts with other tools and their packages, the only downside is that you have to remember to activate the environment.
+
+If you can't use mamba (it requires installing into conda base, which you may not have permission to do), you can install MINTIE the regular conda way:
+
+```
+conda create -c conda-forge -c bioconda -n mintie mintie
+conda activate mintie
+```
+
+You can also just install like this if you don't care about virtual environments:
+
+```
+conda install mintie
+```
+
+You can then run the MINTIE wrapper script like so:
+
+```
+mintie -h
+```
+
+### Setting up references
+
+Set up references for hg38 automatically like so:
+
+```
+mintie -r
+```
+### Cluster setup ###
+
+If you would like to run MINTIE on a cluster, make sure you've installed MINTIE into a base conda environment. MINTIE uses [bpipe](http://docs.bpipe.org/Overview/Introduction/) to run its pipeline logic, which has built-in support for multiple resource manages (see [here](http://docs.bpipe.org/Guides/ResourceManagers/)). Please change the `executor` option in the `bpipe.config` file to the resource manager you are using, as indicated in bpipe's documentation. You can find your `bpipe.config` under $MINTIEDIR, to find this, run:
+
+```
+mintie -h
+```
+
+If you are using SLURM, please add the following option to your `bpipe.config`:
+
+```
+useLegacyTorqueJobPolling=true
+```
+
+Additionally, please ensure that the module for conda containing your MINTIE install is specified in your `bpipe.config`. For example:
+
+```
+modules="anaconda3"
+```
+
+## Manual installation
+
+You can also install MINTIE in the old, labour intensive manual way, if you don't wish to use conda.
 
 Before downloading and running the installation script, please ensure you have [R v3.2+](https://www.r-project.org/) and [Python 3.7+](https://www.python.org/downloads/) installed. We recommend that Python 3 is installed via [Anaconda](https://www.anaconda.com/distribution/).
 
@@ -41,9 +102,9 @@ python=“python"
 
 Please ensure all variables have a correct path if experiencing issues with running the tool. Note that `gmap_build` is expected to be under the same directory as `gmap`.
 
-### Troubleshooting ###
+## Troubleshooting (manual install) ##
 
-#### Samtools ####
+### Samtools ###
 
 Samtool's installation may fail if you do not have the [GNU curses library](http://www.gnu.org/software/ncurses/) and/or the [Zlib compression library](http://zlib.net/) installed. Please refer to the [Samtools installation documentation](https://github.com/samtools/samtools/blob/develop/INSTALL) for full installation instructions. If you are on a cluster environment and samtools is loaded via a module, ensure that samtools is listed in your modules in your `bpipe.config` and you have set samtools in your `tools.groovy` as:
 
@@ -51,7 +112,7 @@ Samtool's installation may fail if you do not have the [GNU curses library](http
 samtools="samtools"
 ```
 
-#### Python packages ####
+### Python packages ###
 
 Python's requirements are installed via the installation script by running:
 ```
@@ -64,7 +125,7 @@ If this step fails, then python packages will have to be manually installed. Num
 * [biopython](https://biopython.org/wiki/Download)
 * [intervaltree](https://pypi.org/project/intervaltree/)
 
-#### R packages ####
+### R packages ###
 
 Similarly with the R requirements, these are installed by running
 ```
@@ -77,7 +138,7 @@ Refer to the respective tools' documentation for troubleshooting:
 * [edgeR](https://bioconductor.org/packages/release/bioc/html/edgeR.html)
 * [tximport](https://bioconductor.org/packages/release/bioc/html/tximport.html)
 
-### References ###
+### References
 
 You can quickly set up the references required if you're running hg38:
 
@@ -139,7 +200,7 @@ gffread chess2.2.gtf -g hg38.fa -w chess2.2.fa
 
 Ensure that the genome fasta and your GTF's chromosome names match _exactly_. We recommend you remove any alternative contigs from both your GTF and fasta.
 
-### Running on a cluster ###
+### Cluster setup ###
 
 MINTIE uses [bpipe](http://docs.bpipe.org/Overview/Introduction/) to run its pipeline logic, which has built-in support for multiple resource manages (see [here](http://docs.bpipe.org/Guides/ResourceManagers/)). Please change the `executor` option in the `bpipe.config` file to the resource manager you are using, as indicated in bpipe's documentation. 
 
@@ -153,7 +214,7 @@ If your `tools.groovy` is also expecting any specific tools to be in the path, m
 
 ### Using other assemblers ###
 
-MINTIE can also be run using other assemblers such as rnaSPAdes and Trinity. If you would like to install rnaSPAdes automatically, change the commands line in `install_linux64.sh` to:
+MINTIE can also be run using other assemblers such as rnaSPAdes and Trinity. Currently, this is only supported if you install manually. If you would like to install rnaSPAdes via the install script, change the commands line in `install_linux64.sh` to:
 
 ```
 commands="bpipe fastuniq dedupe trimmomatic fasta_formatter samtools bedtools rnaspades salmon hisat gmap"
