@@ -6,6 +6,13 @@ Example data is also included to quickly test whether the pipeline is functionin
 mintie -t
 ```
 
+Note that if you set up MINTIE manually, you'll need to add the install directory to your path, and set the $MINTIE_HOME variable:
+
+```
+export MINTIE_HOME=<install dir>
+export PATH=$MINTIE_HOME:$PATH
+```
+
 Now you can test MINTIE via:
 
 ```
