@@ -63,6 +63,8 @@ Additionally, please ensure that the module for conda containing your MINTIE ins
 modules="anaconda3"
 ```
 
+One very important parameter to set correctly in the `bpipe.config` file is the `concurrency` option. This determines the number of processes the pipeline spawns at any one time. Note that this include the processes requested by each job, i.e. a single job requiring 8 procs will count as 8 towards the concurrency cap. Be careful to not set this too high, as running the pipeline with many cases and controls could overwhelm your server.
+
 ## Manual installation
 
 You can also install MINTIE in the old, labour intensive manual way, if you don't wish to use conda.
