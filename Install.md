@@ -45,7 +45,7 @@ mintie -r
 ```
 ### Cluster setup ###
 
-If you would like to run MINTIE on a cluster, make sure you've installed MINTIE into a base conda environment. MINTIE uses [bpipe](http://docs.bpipe.org/Overview/Introduction/) to run its pipeline logic, which has built-in support for multiple resource manages (see [here](http://docs.bpipe.org/Guides/ResourceManagers/)). Please change the `executor` option in the `bpipe.config` file to the resource manager you are using, as indicated in bpipe's documentation. You can find your `bpipe.config` under $MINTIEDIR, to find this, run:
+If you would like to run MINTIE on a cluster, make sure you've installed MINTIE into a base conda environment. MINTIE uses [bpipe](http://docs.bpipe.org/Overview/Introduction/) to run its pipeline logic, which has built-in support for multiple resource manages (see [here](http://docs.bpipe.org/Guides/ResourceManagers/)). Please change the `executor` option in the `bpipe.config` file to the resource manager you are using, as indicated in bpipe's documentation. You can find your `bpipe.config` under `$MINTIEDIR`, to find this, run:
 
 ```
 mintie -h
@@ -101,42 +101,6 @@ python=“python"
 ```
 
 Please ensure all variables have a correct path if experiencing issues with running the tool. Note that `gmap_build` is expected to be under the same directory as `gmap`.
-
-## Troubleshooting (manual install) ##
-
-### Samtools ###
-
-Samtool's installation may fail if you do not have the [GNU curses library](http://www.gnu.org/software/ncurses/) and/or the [Zlib compression library](http://zlib.net/) installed. Please refer to the [Samtools installation documentation](https://github.com/samtools/samtools/blob/develop/INSTALL) for full installation instructions. If you are on a cluster environment and samtools is loaded via a module, ensure that samtools is listed in your modules in your `bpipe.config` and you have set samtools in your `tools.groovy` as:
-
-```
-samtools="samtools"
-```
-
-### Python packages ###
-
-Python's requirements are installed via the installation script by running:
-```
-pip install -r requirements.txt
-```
-If this step fails, then python packages will have to be manually installed. Numpy and Pandas are best installed using [Anaconda](https://docs.continuum.io/anaconda/). For the other dependencies, please refer to each package's respective documentation for troubleshooting:
-
-* [pysam](https://pysam.readthedocs.io/en/latest/installation.html): (requires [dependencies from htslib](https://github.com/samtools/htslib/blob/1.10.2/INSTALL) to be installed.)
-* [pybedtools](https://daler.github.io/pybedtools/main.html)
-* [biopython](https://biopython.org/wiki/Download)
-* [intervaltree](https://pypi.org/project/intervaltree/)
-
-### R packages ###
-
-Similarly with the R requirements, these are installed by running
-```
-Rscript install_R_dependencies.R
-```
-Refer to the respective tools' documentation for troubleshooting:
-
-* [dplyr](https://www.r-project.org/nosvn/pandoc/dplyr.html)
-* [data.table](https://rdatatable.gitlab.io/data.table/)
-* [edgeR](https://bioconductor.org/packages/release/bioc/html/edgeR.html)
-* [tximport](https://bioconductor.org/packages/release/bioc/html/tximport.html)
 
 ### References
 
@@ -233,3 +197,39 @@ Alternatively, you may wish to run with a pre-constructured assembly, using any 
 ```
 @<MINTIE_PATH>/tools/bin/bpipe run @<MINTIE_PATH>/params.txt -p assemblyFasta=<assembly_path> <MINTIE_PATH>/MINTIE.groovy $cases $controls
 ```
+
+## Troubleshooting (manual install) ##
+
+### Samtools ###
+
+Samtool's installation may fail if you do not have the [GNU curses library](http://www.gnu.org/software/ncurses/) and/or the [Zlib compression library](http://zlib.net/) installed. Please refer to the [Samtools installation documentation](https://github.com/samtools/samtools/blob/develop/INSTALL) for full installation instructions. If you are on a cluster environment and samtools is loaded via a module, ensure that samtools is listed in your modules in your `bpipe.config` and you have set samtools in your `tools.groovy` as:
+
+```
+samtools="samtools"
+```
+
+### Python packages ###
+
+Python's requirements are installed via the installation script by running:
+```
+pip install -r requirements.txt
+```
+If this step fails, then python packages will have to be manually installed. Numpy and Pandas are best installed using [Anaconda](https://docs.continuum.io/anaconda/). For the other dependencies, please refer to each package's respective documentation for troubleshooting:
+
+* [pysam](https://pysam.readthedocs.io/en/latest/installation.html): (requires [dependencies from htslib](https://github.com/samtools/htslib/blob/1.10.2/INSTALL) to be installed.)
+* [pybedtools](https://daler.github.io/pybedtools/main.html)
+* [biopython](https://biopython.org/wiki/Download)
+* [intervaltree](https://pypi.org/project/intervaltree/)
+
+### R packages ###
+
+Similarly with the R requirements, these are installed by running
+```
+Rscript install_R_dependencies.R
+```
+Refer to the respective tools' documentation for troubleshooting:
+
+* [dplyr](https://www.r-project.org/nosvn/pandoc/dplyr.html)
+* [data.table](https://rdatatable.gitlab.io/data.table/)
+* [edgeR](https://bioconductor.org/packages/release/bioc/html/edgeR.html)
+* [tximport](https://bioconductor.org/packages/release/bioc/html/tximport.html)
