@@ -15,7 +15,7 @@ mamba create -c conda-forge -c bioconda -n mintie mintie
 conda activate mintie
 ```
 
-This will create a new conda environment with MINTIE and its dependencies. This is recommended to avoid conflicts with other tools and their packages, the only downside is that you have to remember to activate the environment.
+This will create a new conda environment with MINTIE and its dependencies. This is recommended to avoid conflicts with other tools and their packages, unless you plan on running on a cluster, in which case, install the tool into the base environment.
 
 If you can't use mamba (it requires installing into conda base, which you may not have permission to do), you can install MINTIE the regular conda way:
 
