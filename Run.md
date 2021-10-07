@@ -1,12 +1,18 @@
 ## Testing MINTIE
 
-Example data is also included to quickly test whether the pipeline is functioning correctly. This data contains one case and one control sample, where each case has 4 cryptic variants per simulation category (simulations will be detailed on the wiki in the near future). Run this from the MINTIE directory:
+Example data is also included to quickly test whether the pipeline is functioning correctly. This data contains one case and one control sample, where each case has 4 cryptic variants per simulation category (simulations will be detailed on the wiki in the near future). Run this to set it up:
 
 ```
-test/run_test.sh
+mintie -t
 ```
 
-MINTIE should run through all stages to completion, which should take <5 minutes for these data. The outputs will be under `allvars-case` and `allvars-case_collated`.
+Now you can test MINTIE via:
+
+```
+mintie -w -p test_params.txt cases/*.fastq.gz controls/*.fastq.gz
+```
+
+MINTIE should run through all stages to completion, which should take <5 minutes for these data. The outputs will be under `allvars-case`.
 
 ## Running MINTIE on real data ##
 
@@ -19,9 +25,11 @@ mkdir -p controls
 
 Either copy or symlink your desired fastq files into the respective directories for your case and control samples (note that you can rename files in your symlinks, in case you need to change file names to have a consistent mask).
 
-Cases are your cancer samples in which you want to identify cryptic variants, and the controls are the samples you are testing against. Ideally, controls will be benign tissue of the same type as the tumour primary--however, as in blood-based cancers where normal of the same tissue type is difficult to acquire, remission samples, or tumours from other samples (ideally the same cancer type) can be used. More controls means more power, so aim for at least 5 but ideally more controls (10-15 is a good number).
+Cases are your cancer samples in which you want to identify variants, and the controls are the samples you are testing against. Ideally, controls will be benign tissue of the same type as the tumour primary--however, as in blood-based cancers where normal of the same tissue type is difficult to acquire, remission samples, or tumours from other samples (ideally the same cancer type) can be used. More controls means more power, so aim for at least 5 but ideally more controls (10-15 is a good number).
 
 **NOTE:** We don't recommend running MINTIE with a large number of controls (>20), as this can lead to significant overhead for the pipeline manager, as well as significant memory requirements and compute time when collating the data.
+
+First set up your `params.txt` file, you can copy this from the install directory (if you installed via conda, you can find the install directory by running `mintie -h`), or from the `test_params.txt` file from above. 
 
 Make sure your fastq files match the pattern found in your `params.txt` file:
 
@@ -34,15 +42,17 @@ The above is the default and indicates the directories of cases and controls, an
 
 MINTIE uses [bpipe](https://github.com/ssadedin/bpipe). Please see documentation for bpipe under [http://docs.bpipe.org/](http://docs.bpipe.org/) for more information.
 
-Now make a shell script like the following:
+Now you can run as follows:
 
 ```
-#!/bin/sh
+mintie -w -p params.txt cases/*.fastq.gz controls/*.fastq.gz
+```
 
-cases=`ls cases/*fastq.gz`
-controls=`ls controls/*fastq.gz`
+Of if you want to use custom bpipe options:
 
-<MINTIE_PATH>/tools/bin/bpipe run @<MINTIE_PATH>/params.txt <MINTIE_PATH>/MINTIE.groovy $cases $controls
+```
+export $MINTIEDIR=<install dir>
+bpipe run @/params.txt  [ <other bpipe options >] $MINTIEDIR/MINTIE.groovy cases/*.fastq.gz controls/*fastq.gz
 ```
 
 Cases are run on a 1 vs. all specified controls basis. Several cases can be specified and they will be run in parallel. Be careful when running >5 simultaneous cases as bpipe might start throwing errors about too many open files.
@@ -79,14 +89,6 @@ Other parameters are as follows:
 
 You may find it convenient to copy the default parameters file, modify it, and then use `bpipe run @<your param file>` upon execution.
 
-### Running MINTIE on a cluster ###
-
-If you are running MINTIE on a cluster, also check the `bpipe.config` file and check that the executor, queue, processor and memory settings are set according to your preferences. Please see the [bpipe documentation](http://docs.bpipe.org/Guides/ResourceManagers/) to ensure that your resource manager is supported, and that it is correctly set via the `executor` variable.
-
-If certain modules are required, make sure these are specified for loading in the config file (`modules="salmon R etc..."`).
-
-One very important parameter to set correctly is the `concurrency` option. This determines the number of processes the pipeline spawns at any one time. Note that this include the processes requested by each job, i.e. a single job requiring 8 procs will count as 8 towards the concurrency cap. Be careful to not set this too high, as running the pipeline with many cases and controls could overwhelm your server.
-
 ### Running up to a certain step ###
 
 Using [bpipe's](http://docs.bpipe.org/Commands/run/) `-u` parameter, it is possible to run MINTIE up to a certain stage only. This can be useful if you want to run the assembly step only, for example, and run the rest of the pipeline later. The stages are described in the `MINTIE.groovy` file (each step looks like `run_salmon = {...}` for example).
@@ -94,8 +96,7 @@ Using [bpipe's](http://docs.bpipe.org/Commands/run/) `-u` parameter, it is possi
 Running up to the assembly step only can be done as follows:
 
 ```
-<MINTIE_PATH>/tools/bin/bpipe run -u create_salmon_index @<MINTIE_PATH>/params.txt \
-  <MINTIE_PATH>/MINTIE.groovy
+bpipe run -u create_salmon_index @$MINTIEDIR/params.txt $MINTIEDIR/MINTIE.groovy
 ```
 
 ### Running MINTIE without controls ###
@@ -109,7 +110,7 @@ MINTIE can be run without controls, for troubleshooting purposes, or if no contr
 Then run MINTIE as follows (note no controls are specified):
 
 ```
-<MINTIE_PATH>/tools/bin/bpipe run @<MINTIE_PATH>/params.txt <MINTIE_PATH>/MINTIE.groovy $cases
+bpipe run @$MINTIEDIR/params.txt $MINTIEDIR/MINTIE.groovy $cases
 ```
 
 The output should be mostly the same, however, some fields related to DE will be missing from the results file.
