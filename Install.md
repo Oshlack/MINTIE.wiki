@@ -166,6 +166,8 @@ gffread chess2.2.gtf -g hg38.fa -w chess2.2.fa
 
 Ensure that the genome fasta and your GTF's chromosome names match _exactly_. We recommend you remove any alternative contigs from both your GTF and fasta.
 
+**NOTE: due to one instance of hard-coding, in case you aren't using hg38, make sure you turn off splice motif checking with `splice_motif_mismatch=4`.**
+
 ### Cluster setup ###
 
 MINTIE uses [bpipe](http://docs.bpipe.org/Overview/Introduction/) to run its pipeline logic, which has built-in support for multiple resource manages (see [here](http://docs.bpipe.org/Guides/ResourceManagers/)). Please change the `executor` option in the `bpipe.config` file to the resource manager you are using, as indicated in bpipe's documentation. 
