@@ -56,8 +56,8 @@ Minimum contig length filters out anything below this size from the transcriptom
 
 ### Can I run MINTIE using a reference other than hg38?
 
-Yes, please see [here](https://github.com/Oshlack/MINTIE/wiki/Install#references). There's only [one instance of hg38 hard-coding](https://github.com/Oshlack/MINTIE/blob/9c58e1b6c88bcbc9465ac71767c66e1fcf26e758/annotate/refine_annotations.py#L222) I really should fix. So you'll have to turn off motif checking for this to work.
+Yes, please see [here](https://github.com/Oshlack/MINTIE/wiki/Install#references). There's only [one instance of hg38 hard-coding](https://github.com/Oshlack/MINTIE/blob/9c58e1b6c88bcbc9465ac71767c66e1fcf26e758/annotate/refine_annotations.py#L222) I really should fix. So you'll have to turn off motif checking for this to work (`splice_motif_mismatch=4`).
 
-## Does MINTIE work on my favourite non-human organism?
+### Does MINTIE work on my favourite non-human organism?
 
 In theory there is nothing human-specific about MINTIE's design, other than the default references are human. That said, we have not tested MINTIE in other organisms, so caveat emptor. One modification you will have to make is to use a custom reference (see above) and make sure you turn off motif checking otherwise you'll likely get an error.
