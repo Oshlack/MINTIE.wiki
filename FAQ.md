@@ -53,3 +53,11 @@ Using a range of k-mer sizes, all shorter than your read length, is recommended.
 Minimum read length is used for trimming reads and should be greater than your smallest k-mer value. Longer read lengths will improve your assembly in general, but only up to a point (see [Chang et al](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0094825)), so keep this parameter as close to your read length as possible, while considering the base quality profile of reads. 
 
 Minimum contig length filters out anything below this size from the transcriptome assembly. This should be set higher than your read size. Setting this parameter too high may remove true positive transcripts and decrease sensitivity, particularly with SOAPdenovotrans for example, which can assemble short variant contigs. Setting this to something like 1.5x your read length (of a single read) would be a good rule of thumb.
+
+### Can I run MINTIE using a reference other than hg38?
+
+Yes, please see [here](https://github.com/Oshlack/MINTIE/wiki/Install#references). There's only [one instance of hg38 hard-coding](https://github.com/Oshlack/MINTIE/blob/9c58e1b6c88bcbc9465ac71767c66e1fcf26e758/annotate/refine_annotations.py#L222) I really should fix. So you'll have to turn off motif checking for this to work.
+
+## Does MINTIE work on my favourite non-human organism?
+
+In theory there is nothing human-specific about MINTIE's design, other than the default references are human. That said, we have not tested MINTIE in other organisms, so caveat emptor. One modification you will have to make is to use a custom reference (see above) and make sure you turn off motif checking otherwise you'll likely get an error.
