@@ -43,6 +43,29 @@ Set up references for hg38 automatically like so:
 ```
 mintie -r
 ```
+
+The reference generation step is rather brittle, so alternatively, you can also download the complete references for Human from [Zenodo](https://zenodo.org/records/17576005). The only caveat is that the download will be relatively big (19.2GB). Set this up like so:
+
+```bash
+curl -O https://zenodo.org/records/17576005/files/mintie_ref.tar.gz
+tar xzf mintie_ref.tar.gz && rm mintie_ref.tar.gz
+```
+
+This will create a `ref/` directory with all your references ready to go. Put this in your MINTIE base directory and create a 
+`references.groovy` file in your MINTIE base with the following variables:
+
+```
+// Path to references used by the MINTIE pipeline
+gmap_refdir="<basedir>/MINTIE/ref/"
+genome_fasta="<basedir>/MINTIE/ref/hg38.fa"
+trans_fasta="<basedir>/MINTIE/ref/chess3.0.fa"
+tx_annotation="<basedir>/MINTIE/ref/chess3.0.gtf"
+ann_info="<basedir>/MINTIE/ref/chess3.0.info"
+gmap_refdir="<basedir>/MINTIE/ref"
+gmap_genome="gmap_genome"
+tx2gene="<basedir>/MINTIE/ref/tx2gene.txt"
+```
+
 ### Cluster setup ###
 
 If you would like to run MINTIE on a cluster, make sure you've installed MINTIE into a base conda environment. MINTIE uses [bpipe](http://docs.bpipe.org/Overview/Introduction/) to run its pipeline logic, which has built-in support for multiple resource manages (see [here](http://docs.bpipe.org/Guides/ResourceManagers/)). Please change the `executor` option in the `bpipe.config` file to the resource manager you are using, as indicated in bpipe's documentation. You can find your `bpipe.config` under `$MINTIEDIR`, to find this, run:
@@ -112,36 +135,24 @@ You can quickly set up the references required if you're running hg38:
 ./setup_references_hg38.sh
 ```
 
-In case you are running a different reference, you will manually have to create a `references.groovy` file in the MINTIE base directory with the following variables:
-
-```
-// Path to references used by the MINTIE pipeline
-gmap_refdir="<basedir>/MINTIE/ref/"
-genome_fasta="<basedir>/MINTIE/ref/Homo_sapiens.GRCh38.dna_sm.primary_assembly.fa"
-trans_fasta="<basedir>/MINTIE/ref/Homo_sapiens.GRCh38.cdna.all.fa"
-tx_annotation="<basedir>/MINTIE/ref/chess2.2.gtf"
-ann_info="<basedir>/MINTIE/ref/chess2.2.info"
-gmap_refdir="<basedir>/MINTIE/ref"
-gmap_genome="gmap_genome"
-tx2gene="<basedir>/MINTIE/ref/tx2gene.txt"
-```
+In case you are running a different reference, you will manually have to create a `references.groovy` file in the MINTIE base directory (see [Setting up references](https://github.com/Oshlack/MINTIE/wiki/Install/_edit#setting-up-references) for reference file format).
 
 Make sure all paths are correct in this file. Aside from downloaded references, MINTIE needs to set up a specific exon reference, so go ahead and run this script in the MINTIE directory (this script is run automatically when running `./setup_references_hg38.sh`):
 
 ```
-python util/make_exon_reference.py ref/chess2.2.gtf
+python util/make_exon_reference.py ref/chess3.0.gtf
 ```
 
 A transcript-to-gene reference will also be required to estimate variant allele frequencies (VAFs) of the novel variant contigs. This is also calculated automatically with the `./setup_references_hg38.sh`, but can be run manually as follows:
 
 ```
-python util/make_tx2gene_lookup.py ref/chess2.2.gtf > ref/tx2gene.txt
+python util/make_tx2gene_lookup.py ref/chess3.0.gtf > ref/tx2gene.txt
 ```
 
 **Note:** The transcript IDs in the `tx2gene.txt` file, must match the IDs used in the transcript reference fasta file. Alternatively to generating a lookup from the GTF file, a fasta file may also be used.
 
 ```
-python util/make_tx2gene_lookup.py ref/Homo_sapiens.GRCh38.cdna.all.fa > ref/tx2gene.txt
+python util/make_tx2gene_lookup.py ref/hg38.p12.fa > ref/tx2gene.txt
 ```
 
 Note that the fasta file records will have to contain the 'gene_symbol' property like so:
@@ -153,15 +164,15 @@ Note that the fasta file records will have to contain the 'gene_symbol' property
 If not running the reference script, you will have to build a gmap reference of the genome fasta like so:
 
 ```
-tools/bin/gmap_build -s chrom -k 15 -d gmap_genome -D ref ref/Homo_sapiens.GRCh38.dna_sm.primary_assembly.fa
+tools/bin/gmap_build -s chrom -k 15 -d gmap_genome -D ref ref/hg38.p12.fa
 ```
 
 **NOTE: if you want to change the GTF reference, in addition to regenerating the info and tx2gene files, you will have to delete the reference caches (they are in the base directory from which you run the pipeline from, and are in the form `<name>.pickle`).**
 
-A reference transcriptome fasta will be generated automatically from the CHESS 2.2 reference GTF and hg38_p8.fasta. To generate this file from your GTF reference and genome of choice, run (you will need [gffread](http://ccb.jhu.edu/software/stringtie/gff.shtml#gffread)):
+A reference transcriptome fasta will be generated automatically from the CHESS 3.0 reference GTF and hg38_p12.fasta. To generate this file from your GTF reference and genome of choice, run (you will need [gffread](http://ccb.jhu.edu/software/stringtie/gff.shtml#gffread)):
 
 ```
-gffread chess2.2.gtf -g hg38.fa -w chess2.2.fa
+gffread chess3.0.gtf -g hg38.fa -w chess3.0.fa
 ```
 
 Ensure that the genome fasta and your GTF's chromosome names match _exactly_. We recommend you remove any alternative contigs from both your GTF and fasta.
